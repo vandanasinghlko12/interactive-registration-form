@@ -12,8 +12,8 @@ let confirmPasswordMessage = document.getElementById("confirmPasswordError");
 userNameInput.addEventListener("blur", () => {
   if (userNameInput.validity.valueMissing) {
     userNameErrorMessage.textContent = "UserName is required";
-  } else if (userNameInput.validity.typeMismatch) {
-    userNameErrorMessage.textContent = "UserName type is mismatched";
+  } else if (userNameInput.validity.tooShort) {
+    userNameErrorMessage.textContent = "UserName is too short";
   } else {
     userNameErrorMessage.textContent = "";
   }
@@ -63,11 +63,20 @@ form.addEventListener("submit", (event) => {
 
   if (
     form.checkValidity() &&
-    passwordInput.value === confirmPasswordInput.value
+    passwordInput.value === confirmPasswordInput.value &&
+    userNameInput.value.trim() !== ""
   ) {
     localStorage.setItem("username", userNameInput.value.trim());
     alert("Form is submitted successfully");
   } else {
     alert("Please correct the errors in the form");
+  }
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  const savedUsername = localStorage.getItem("username");
+
+  if (savedUsername) {
+    userNameInput.value = savedUsername;
   }
 });
