@@ -56,19 +56,18 @@ confirmPasswordInput.addEventListener("blur", () => {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-   userNameInput.dispatchEvent(new Event("blur"));
-   emailInput.dispatchEvent(new Event("blur"));
-   passwordInput.dispatchEvent(new Event("blur"));
-   confirmPasswordInput.dispatchEvent(new Event("blur"));
+  userNameInput.dispatchEvent(new Event("blur"));
+  emailInput.dispatchEvent(new Event("blur"));
+  passwordInput.dispatchEvent(new Event("blur"));
+  confirmPasswordInput.dispatchEvent(new Event("blur"));
 
   if (
     form.checkValidity() &&
-    passwordInput.value=== confirmPasswordInput.value
+    passwordInput.value === confirmPasswordInput.value
   ) {
     localStorage.setItem("username", userNameInput.value.trim());
-      alert("Form is submitted successfully");
-  }
-  else{
+    alert("Form is submitted successfully");
+  } else {
     alert("Please correct the errors in the form");
   }
 });
