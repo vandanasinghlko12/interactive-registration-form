@@ -9,7 +9,7 @@ let submitBtn = document.getElementById("submit");
 let passwordErrorMessage = document.getElementById("passwordError");
 let confirmPasswordMessage = document.getElementById("confirmPasswordError");
 
-userNameInput.addEventListener("blur", function (event) {
+userNameInput.addEventListener("blur", () => {
   if (userNameInput.validity.valueMissing) {
     userNameErrorMessage.textContent = "UserName is required";
   } else if (userNameInput.validity.typeMismatch) {
@@ -47,9 +47,28 @@ passwordInput.addEventListener("blur", () => {
 confirmPasswordInput.addEventListener("blur", () => {
   if (confirmPasswordInput.validity.valueMissing) {
     confirmPasswordMessage.textContent = "Please confirm a password";
-  } else if (confirmPasswordInput.value != passwordInput.value) {
+  } else if (confirmPasswordInput.value !== passwordInput.value) {
     confirmPasswordMessage.textContent = "Passwords do not match";
   } else {
     confirmPasswordMessage.textContent = "";
+  }
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+   userNameInput.dispatchEvent(new Event("blur"));
+   emailInput.dispatchEvent(new Event("blur"));
+   passwordInput.dispatchEvent(new Event("blur"));
+   confirmPasswordInput.dispatchEvent(new Event("blur"));
+
+  if (
+    form.checkValidity() &&
+    passwordInput.value=== confirmPasswordInput.value
+  ) {
+    localStorage.setItem("username", userNameInput.value.trim());
+      alert("Form is submitted successfully");
+  }
+  else{
+    alert("Please correct the errors in the form");
   }
 });
