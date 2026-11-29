@@ -1,0 +1,55 @@
+let form = document.getElementById("registrationForm");
+let userNameInput = document.getElementById("username");
+let emailInput = document.getElementById("email");
+let passwordInput = document.getElementById("password");
+let confirmPasswordInput = document.getElementById("confirmPassword");
+let userNameErrorMessage = document.getElementById("usernameError");
+let emailErrorMessage = document.getElementById("emailError");
+let submitBtn = document.getElementById("submit");
+let passwordErrorMessage = document.getElementById("passwordError");
+let confirmPasswordMessage = document.getElementById("confirmPasswordError");
+
+userNameInput.addEventListener("blur", function (event) {
+  if (userNameInput.validity.valueMissing) {
+    userNameErrorMessage.textContent = "UserName is required";
+  } else if (userNameInput.validity.typeMismatch) {
+    userNameErrorMessage.textContent = "UserName type is mismatched";
+  } else {
+    userNameErrorMessage.textContent = "";
+  }
+});
+
+emailInput.addEventListener("blur", () => {
+  if (emailInput.validity.typeMismatch) {
+    emailErrorMessage.textContent =
+      "Please enter a valid email address, for example, name@example.com";
+  } else if (emailInput.validity.valueMissing) {
+    emailErrorMessage.textContent =
+      "We need your email address to contact you!";
+  } else {
+    emailErrorMessage.textContent = "";
+  }
+});
+
+passwordInput.addEventListener("blur", () => {
+  if (passwordInput.validity.valueMissing) {
+    passwordErrorMessage.textContent = "Enter the password";
+  } else if (passwordInput.validity.tooShort) {
+    passwordErrorMessage.textContent = "Password must be 8 character long";
+  } else if (passwordInput.validity.patternMismatch) {
+    passwordErrorMessage.textContent =
+      "Password must include an uppercase letter,a lowercase letter,a number and at least 1 character";
+  } else {
+    passwordErrorMessage.textContent = "";
+  }
+});
+
+confirmPasswordInput.addEventListener("blur", () => {
+  if (confirmPasswordInput.validity.valueMissing) {
+    confirmPasswordMessage.textContent = "Please confirm a password";
+  } else if (confirmPasswordInput.value != passwordInput.value) {
+    confirmPasswordMessage.textContent = "Passwords do not match";
+  } else {
+    confirmPasswordMessage.textContent = "";
+  }
+});
